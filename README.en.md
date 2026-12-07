@@ -51,7 +51,9 @@ Every transition instant is computed locally from the sun's apparent longitude
 | 📋 **A short note** | Click anywhere on the card to copy today as a forward-ready note (term · lunar · pentad · festival · tip · countdown) |
 | 🎲 **Cast a hexagram** | Three coins, six throws, six lines settle bottom-up: one sentence of meaning first, the classical texts a tap away |
 | 🫧 **Drag anything** | The whole card moves; park it at an edge to leave a slim tab |
-| 🎨 **Eight palettes** | One of them follows the season (spring green, autumn gold, winter blue) |
+| 🎨 **Eight palettes** | One of them follows the season (spring green, autumn gold, winter blue) through the whole term |
+| 🖼 **Save an image** | 存图 renders the page as a 540×720 PNG: straight to the clipboard, falling back to a download |
+| ⭐ **A star** | One small star in the card's top-right corner: it opens the GitHub repo in a new tab so you can star it |
 | 🔔 **Term reminder** | Opens an hour early and posts a system notification at the exact instant |
 
 ~~~text
@@ -85,6 +87,7 @@ Every transition instant is computed locally from the sun's apparent longitude
 - 🧭 **Day pillar page**: tap that line for the day count, 纳音 (e.g. 城头土), the decade it falls in (甲戌旬), and one neutral sentence each for the stem, the branch and the current double-hour — what suits today, never fortune-telling
 - 🌡 Term name, exact transition instant, day within the term
 - 🍃 Which of the 72 pentads today falls in; tap through for all three, each with a plain-language gloss
+- 🌸 **Flower winds (花信风)**: from 小寒 to 谷雨 each of the eight terms has a flower for every pentad — 24 in all (梅花 / 山茶 / 水仙 … 牡丹 / 荼蘼 / 楝花); the name sits right of the pentad and the current one lights up
 - ⏳ Days and **double-hours** until the next term (1 时辰 = 2 hours, e.g. 「距立冬 7 天 1 时辰」), with a thin progress bar; a live countdown on the term day
 - 🎉 Lunar festivals: 春节, 元宵, 端午, 七夕, 中秋, 重阳, 腊八 and 小年 — one line such as 「距中秋 12 天」, or 「今日中秋」 on the day (leap months never count)
 - 🥣 A one-line seasonal tip (from the bundled 节气养生速查 reference)
@@ -133,9 +136,12 @@ Every transition instant is computed locally from the sun's apparent longitude
 
 - 🌙 Rolls over at local midnight, on page visibility change, and on window focus
 - 📱 Under 480px the card collapses into a single row
-- 🎨 Eight palettes: season-following, brand, and 竹青 / 松绿 / 绛紫 / 秋香 / 赭石 / 靛青
-- 📋 Click anywhere to copy today's note — term, lunar date, pentad, festival, tip and countdown, one line per item, ready to forward (a drag over 3px is not a click); a small “copied” badge flashes; “问一问” puts a ready-made question in the composer
+- 🎨 Eight palettes: season-following, brand, and 竹青 / 松绿 / 绛紫 / 秋香 / 赭石 / 靛青; season-following tints the whole term, not just its first day
+- 🖼 **Save an image**: the 存图 button on the today page renders the page as a 540×720 image (1080×1440 at 2x) — **straight into the clipboard** so it pastes into WeChat in one step, falling back to a PNG download when the browser refuses — term, pillars, lunar date, pentads with flowers, tip, countdowns and the month hexagram; drawn by a local canvas, nothing uploaded
+- 🌫 **Four lines by default**: the today page says pillars · lunar / pentad / countdown, with the festival countdown and the health line folded behind 「细节」; folded to the dot, one faint line stays beside it — 大雪 · 距冬至 14 天 8 时辰
+- 📋 Click anywhere to copy today's note — term, lunar date, pentad, flower wind, festival, tip and countdown, one line per item, ready to forward (a drag over 3px is not a click); a small “copied” badge flashes; “问一问” puts a ready-made question in the composer
 - 🔔 The term notification opens the card when clicked; a cold start uses the last cached result
+- ⭐ The small star in the top-right corner opens the GitHub repo in a new tab; once clicked it stays filled
 - 📴 Local fallback when the host route is unreachable; the card still renders
 - 🧯 Failing routes, denied notifications and full localStorage all degrade silently
 
@@ -228,6 +234,7 @@ node scripts/jieqi.mjs --year
 | 🖱️ Hover the dot | Opens the card, closes when the mouse leaves |
 | 📌 Click the dot / Enter / Space | Pins the card |
 | ⌨️ **Alt+J** | Toggles the card; the focus moves in, and back to the dot |
+| 📋 **Click** | Copies today's note (Alt+click copies one line only) |
 | 🫳 Drag the dot | Docks to the title bar, free position, or a slim edge tab |
 | 🫴 Drag the card body | Moves the whole window with inertia |
 | 🔔 Click the notification | Opens the card |

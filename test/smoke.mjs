@@ -91,6 +91,32 @@ const check = (condition, label, detail) => {
   check(source.includes("'之卦 ' + HEX_NAMES[castHex.zhi.no]"), 'client.js names the changed hexagram in the plain layer')
   check(source.includes('之卦卦辞：'), 'client.js carries the changed hexagram text in 复制卦意')
   check(source.includes('—— 月令 · 二十四节气'), 'client.js copies a forward-ready note')
+check(source.includes("const STAR_URL = 'https://github.com/SDSAEWQ/yueling'"), 'client.js points the star at the repo')
+check(source.includes("'data-jieqi-star': true") && source.includes("target: '_blank'"), 'client.js opens the star in a new tab')
+check(source.includes("readStorage(STAR_KEY) === '1'") && source.includes('styles.starOn'), 'client.js remembers a clicked star')
+{
+  const block = /const FLOWERS = \{([\s\S]*?)\n    \}/.exec(source)
+  const rows = block ? block[1].split('\n').filter((line) => /\]/.test(line)) : []
+  const flowers = block ? (block[1].match(/[^\s'[\],]+(?=')/g) || []) : []
+  const terms = rows.length
+  const names = (block ? block[1].match(/'[^']+'/g) || [] : []).filter((item) => item !== "''")
+  check(terms === 8 && names.length === 8 + 24, 'client.js gives 24 flowers to the 8 flower-wind terms', terms + ' terms / ' + names.length + ' names')
+  check(source.includes("'小寒': ['梅花', '山茶', '水仙']") && source.includes("'谷雨': ['牡丹', '荼蘼', '楝花']"), 'client.js starts at 小寒 and stops at 谷雨')
+  check(!/立夏':.*\[/.test(block ? block[1] : ''), 'client.js leaves 立夏 onwards without a flower')
+}
+check(source.includes("flower: flowers[step] || ''"), 'client.js hangs a flower on each 候')
+check(source.includes('styles.houFlower') && source.includes('mark.flower ?'), 'client.js prints the flower beside the 候')
+check(source.includes("'花信风 · ' + here.flower"), 'client.js carries the flower into the note')
+check(!source.includes('info.isTermDay ? TERM_TINT[info.term]'), 'client.js tints the whole term, not only its first day')
+check(source.includes('backgroundImage: wash'), 'client.js washes the card in the season tint')
+check(source.includes("const name = '月令-' + info.term + '-' + info.date + '.png'") && source.includes('link.download = name'), 'client.js names the saved image after the day')
+check(source.includes("'data-jieqi-share': true") && source.includes('canvas.toDataURL'), 'client.js saves the page as a local canvas image')
+check(source.includes('tipLines') && source.includes("const tail = 438 + tipLines * 26"), 'client.js lets the tip decide the image rhythm')
+check(source.includes('navigator.clipboard') && source.includes('new window.ClipboardItem'), 'client.js tries the clipboard before downloading')
+check(source.includes('const [showDetail,') && source.includes("'细节 · 节令与养生 ⌄'"), 'client.js folds 节令与养生 behind 细节')
+check(source.includes('styles.dockLabel') && source.includes('const dockText'), 'client.js names the term beside the collapsed dot')
+check(source.includes('animation: \'dshjieqi-card-copied 1.2s ease-out\'') && source.includes('--jieqi-copy'), 'client.js lights up the copied rows')
+check(source.includes('event.altKey') && source.includes('const shortText'), 'client.js copies a one-line note on Alt+click')
 }
 
 // ----------------------------------------------------------------- 2. astro

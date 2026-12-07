@@ -47,6 +47,10 @@ already resolved, so the model can run it directly. There is no separate copy an
   the card for the day.
 - `×` only folds the card away for today; the dot stays and can be unfolded
   again at any time.
+- A small star sits at the end of the title row: it is an ordinary link to
+  `https://github.com/SDSAEWQ/yueling`, opened in a new tab — nothing is starred
+  from inside the card, you still press Star yourself on GitHub. Once clicked it
+  is drawn filled and stays filled; it never blocks the card's copy-on-click.
 - On a term day the card unfolds itself once, from one hour before the
   instant, and shows a two-pixel brand bar on top. It folds after nine
   seconds unless you are hovering it. If the page was opened earlier in the
@@ -84,10 +88,20 @@ already resolved, so the model can run it directly. There is no separate copy an
 - Clicking anywhere on the card copies a forward-ready note, one line per item:
   `11月24日 周一 · 小雪 第 3 天`, `农历 十月十六 · 属马 · 满月`, `候 · 鹖鴠不鸣`,
   the festival line, the seasonal tip, `距大雪 12 天`, and a `—— 月令 · 二十四节气`
-  footer. A press that turns into a drag never copies: the
+  footer; when the current pentad carries a flower wind, one more line reads
+  `花信风 · 蔷薇`. A press that turns into a drag never copies: the
   pointer has to travel past the threshold before a release counts as a drag, so
   dragging the window no longer wipes the clipboard. The badge on the title row
-  answers `已复制` for a moment, and says it to screen readers too.
+  answers `已复制` for a moment, and says it to screen readers too, and the rows
+  that went into the clipboard glow in the accent tint for 1.2s — so it is clear
+  which lines were copied. `Alt`+click copies a single line instead
+  (`12月7日 大雪 第 1 天 · 农历 十月廿九 · 一候 · 鹖鴠不鸣 · 距冬至 14 天 8 时辰`)
+  and answers `已复制一行`, for pasting straight into a chat.
+- The front page says four things first: the pillar row, the lunar row, the 候
+  line and the countdown. The festival countdown and the seasonal tip are folded
+  behind one quiet toggle — `细节 · 节令与养生 ⌄` — which expands into both lines
+  and turns into `收起细节 ⌃`. The fold is memory-free: the card always opens on
+  the four lines.
 - The card itself is the biggest handle: hold it anywhere — not only the dot —
   and the whole window follows, the dot riding along shrunk and dimmed. A flick
   coasts a little (380ms) before settling; pressing again catches it where it is.
@@ -121,6 +135,7 @@ already resolved, so the model can run it directly. There is no separate copy an
   returns to the front page.
 - `Esc` folds the card from any page: on a sub-page it steps back to the front
   page, on the front page it puts the card away and releases the pin with it.
+- Folded to the dot, one faint line stays beside it — 大雪 · 距冬至 14 天 8 时辰 — in a soft chip on the header rail, so the season is readable without opening the card. It is hidden while the card is open, and hidden in edge mode where the dot is a half-disc.
 - The first time it ever loads, the dot stays at full strength and the card
   carries one quiet line — `拖我走 · 点卡片复制 · ? 看全部手势` — then never again.
 - A second click on the dot inside 450ms is read as a double-click, not as a
@@ -136,6 +151,13 @@ already resolved, so the model can run it directly. There is no separate copy an
   in days (hours inside the last day), the next ones with their start date.
   Each 候 carries a one-line plain gloss under its name. `‹` or `Esc` returns;
   a date rollover returns on its own.
+- 花信风 rides along with the 候 on that page: the eight terms from 小寒 to 谷雨
+  each give a flower to every 候 — 梅花 / 山茶 / 水仙, 瑞香 / 兰花 / 山矾,
+  迎春 / 樱桃 / 望春, 菜花 / 杏花 / 李花, 桃花 / 棠梨 / 蔷薇, 海棠 / 梨花 /
+  木兰, 桐花 / 麦花 / 柳花, 牡丹 / 荼蘼 / 楝花, twenty-four in all. The name sits
+  just right of the 候 in the term's accent, a shade brighter on the current one.
+  The tradition stops at 谷雨, so 立夏 onwards has no flower — the row is simply
+  absent there rather than guessed at.
 - The right end of the countdown line carries the month's 消息卦 as twelve
   narrow lines: 阳 a solid stroke, 阴 a split one, the top line 上爻. 戌月 is
   剥 (five 阴 under one 阳), 子月 复, 寅月 泰 — the same twelve-hexagram cycle
@@ -178,9 +200,22 @@ already resolved, so the model can run it directly. There is no separate copy an
   page, so last 冬至 and next 立春 are one click away; `‹` or `Esc` returns.
 - The little chip beside `×` opens a row of eight swatches: `跟随节气`, the
   brand blue, and six pale tints (竹青 松绿 绛紫 秋香 赭石 靛青). `跟随节气`
-  means the card borrows each term's own tint — greens in spring, ochre and
-  gold in autumn, blue-grey in winter — and the product blue the rest of the
-  year. A chosen tint sticks until you change it.
+  means the card borrows whichever term is running — greens in spring, ochre and
+  gold in autumn, blue-grey in winter — for the whole fifteen days of that term,
+  not only the day it began; the same tint reaches the dot, the progress bar, the
+  卦 name, the buttons, a 2px line along the card's top and a faint radial wash
+  behind the text. A chosen tint sticks until you change it.
+- The `存图` button beside the countdown renders the front page as an image and
+  puts the PNG **on the clipboard** (`navigator.clipboard.write` with a
+  `ClipboardItem`), so one paste drops it into a chat; the toast reads
+  `已复制图片 · 月令-<term>-<date>.png`. When the browser refuses the clipboard the
+  same blob is downloaded instead and the toast names the file. It is drawn with
+  a local `<canvas>` (540×720 CSS, 1080×1440 on a 2x screen): background and
+  season wash, a faint 24-tick dial, the term, the pillars and lunar line, the
+  three 候 with their flowers, the tip (at most three lines, ellipsised), the two
+  countdowns and the month hexagram. Nothing is uploaded and no library is
+  loaded; if the canvas itself fails, the toast says `存图失败` and the card keeps
+  working.
 
 ## Notes
 
