@@ -185,7 +185,8 @@ async function main() {
     await sleep(300)
     const picked = await cdp.eval(`(() => {
       const nodes = Array.from(document.querySelectorAll('[data-jieqi-control]'))
-      const chip = nodes.find((node) => (node.textContent || '').trim() === '11/22')
+      const chips = nodes.filter((node) => /^\\d{1,2}\\/\\d{1,2}$/.test((node.textContent || '').trim()))
+      const chip = chips[2] || chips[1] || chips[0]
       if (!chip) return null
       chip.click()
       return chip.textContent.trim()

@@ -97,7 +97,7 @@ def main():
         '02-day': frame([day], [{'width': 720}]),
         '03-gua': frame([gua], [{'height': 900, 'top': 152}]),
         '04-year': frame([year], [{'width': 720}]),
-        '06-help': frame([help_card], [{'width': 700, 'top': 150}]),
+        '06-help': frame([help_card], [{'height': 860, 'top': 130}]),
         '05-faces': frame(
             [today, hou, year, day],
             [

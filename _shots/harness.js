@@ -9,6 +9,13 @@
     throw new Error('client.js did not hand a factory to __ModuleLoader__.load')
   }
 
+  // 截图专用：?clock=ISO 把「现在」钉住，候次与倒计时就不会跟着真实时钟漂。
+  const pinned = new URLSearchParams(window.location.search).get('clock')
+  if (pinned) {
+    const fixed = Date.parse(pinned)
+    if (fixed > 0) Date.now = function () { return fixed }
+  }
+
   const module = definition.factory(function (name) {
     if (name === 'react') return React
     throw new Error('harness has no module named ' + name)

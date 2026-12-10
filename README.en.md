@@ -106,6 +106,7 @@ Every transition instant is computed locally from the sun's apparent longitude
 - 📌 The dot docks under the chat title bar and can be dragged horizontally
 - 🫳 The entire card is a handle too: press anywhere on the body to move the window, release and it glides with a little inertia
 - 🫧 Park it at the left or right edge and it shrinks into a slim tab that expands inward on hover
+- 🖱️ Folded to the dot, a faint term line sits beside it (大雪 · 距冬至 14 天 8 时辰); pointing at it brightens the chip without opening the card, and clicking it opens and pins the card
 - 🎯 Double-click or right-click the dot to return to the center
 - 📍 Click the dot (or focus and press Enter / Space) to pin the card
 - ⌨️ **Alt+J** toggles it globally without stealing focus
@@ -137,6 +138,10 @@ Every transition instant is computed locally from the sun's apparent longitude
 - 🌙 Rolls over at local midnight, on page visibility change, and on window focus
 - 📱 Under 480px the card collapses into a single row
 - 🎨 Eight palettes: season-following, brand, and 竹青 / 松绿 / 绛紫 / 秋香 / 赭石 / 靛青; season-following tints the whole term, not just its first day
+- ✍️ **Ask with context**: 问一问 puts a line like `今天是大雪（2026-12-10，第 4 天）` plus one instruction into the composer
+- 🔔 **A line the night before**: the card adds `明日冬至 · 12/22 10:48 交节`; lunar new year, 元宵, 中秋, 冬至 and 立春 each get their own sentence, and the top colour bar breathes once on the term day
+- 🔢 **三伏 / 数九 days**: the countdown line reports the day number first (`六九第 4 天 · 距小寒 11 天`); the 卦 entry now sits in the footer beside the progress bar so long lines are never ellipsized
+- 🗑 **Right-click**: a date chip on the 卦 page deletes that day's cast — it asks once more (“right-click again”) first; 存图 saves a 1:1 square. In edge mode the two-term characters sit stacked beside the tab instead of inside it, the label adapts to a light system theme, and the card caps at 82vh with inner scrolling
 - 🖼 **Save an image**: the 存图 button on the today page renders the page as a 540×720 image (1080×1440 at 2x) — **straight into the clipboard** so it pastes into WeChat in one step, falling back to a PNG download when the browser refuses — term, pillars, lunar date, pentads with flowers, tip, countdowns and the month hexagram; drawn by a local canvas, nothing uploaded
 - 🌫 **Four lines by default**: the today page says pillars · lunar / pentad / countdown, with the festival countdown and the health line folded behind 「细节」; folded to the dot, one faint line stays beside it — 大雪 · 距冬至 14 天 8 时辰
 - 📋 Click anywhere to copy today's note — term, lunar date, pentad, flower wind, festival, tip and countdown, one line per item, ready to forward (a drag over 3px is not a click); a small “copied” badge flashes; “问一问” puts a ready-made question in the composer
@@ -232,6 +237,7 @@ node scripts/jieqi.mjs --year
 | Do this | It does that |
 | :--- | :--- |
 | 🖱️ Hover the dot | Opens the card, closes when the mouse leaves |
+| 🖱️ Point at the term line beside a folded dot | Brightens so it reads (no pop-up); click it to open |
 | 📌 Click the dot / Enter / Space | Pins the card |
 | ⌨️ **Alt+J** | Toggles the card; the focus moves in, and back to the dot |
 | 📋 **Click** | Copies today's note (Alt+click copies one line only) |

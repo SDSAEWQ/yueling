@@ -10,6 +10,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.join(HERE, 'cards')
 const PROFILE = path.join(HERE, 'tmp-chrome-cards')
 const PAGE = 'http://127.0.0.1:' + (process.env.SHOT_PORT || 8791) + '/'
+const CLOCK = process.env.SHOT_CLOCK || ''
 const DEBUG = 9334
 const CHROME = process.env.SHOT_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const DSF = 4
@@ -132,7 +133,7 @@ async function main() {
     await cdp.send('Runtime.enable')
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 900, height: 1100, deviceScaleFactor: DSF, mobile: false })
     await cdp.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } })
-    await cdp.send('Page.navigate', { url: PAGE + '?gallery=1' })
+    await cdp.send('Page.navigate', { url: PAGE + '?gallery=1' + (CLOCK ? '&clock=' + encodeURIComponent(CLOCK) : '') })
 
     await waitFor(() => cdp.eval('window.__ready === true').catch(() => false), 'harness mount')
     // Strip every piece of page furniture: only the card may land on the canvas.
@@ -224,7 +225,8 @@ async function main() {
     await sleep(360)
     const picked = await cdp.eval(`(() => {
       const nodes = Array.from(document.querySelectorAll('[data-jieqi-control]'))
-      const chip = nodes.find((node) => (node.textContent || '').trim() === '11/22')
+      const chips = nodes.filter((node) => /^\\d{1,2}\\/\\d{1,2}$/.test((node.textContent || '').trim()))
+      const chip = chips[2] || chips[1] || chips[0]
       if (!chip) return null
       chip.click()
       return chip.textContent.trim()

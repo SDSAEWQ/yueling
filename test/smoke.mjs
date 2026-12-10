@@ -109,14 +109,19 @@ check(source.includes('styles.houFlower') && source.includes('mark.flower ?'), '
 check(source.includes("'花信风 · ' + here.flower"), 'client.js carries the flower into the note')
 check(!source.includes('info.isTermDay ? TERM_TINT[info.term]'), 'client.js tints the whole term, not only its first day')
 check(source.includes('backgroundImage: wash'), 'client.js washes the card in the season tint')
-check(source.includes("const name = '月令-' + info.term + '-' + info.date + '.png'") && source.includes('link.download = name'), 'client.js names the saved image after the day')
+check(source.includes("(square ? '-方' : '') + '.png'") && source.includes('link.download = name'), 'client.js names the saved image after the day')
 check(source.includes("'data-jieqi-share': true") && source.includes('canvas.toDataURL'), 'client.js saves the page as a local canvas image')
-check(source.includes('tipLines') && source.includes("const tail = 438 + tipLines * 26"), 'client.js lets the tip decide the image rhythm')
+check(source.includes('tipLines') && source.includes('L.tipTop + tipLines * L.tipLine + L.tailGap'), 'client.js lets the tip decide the image rhythm')
 check(source.includes('navigator.clipboard') && source.includes('new window.ClipboardItem'), 'client.js tries the clipboard before downloading')
 check(source.includes('const [showDetail,') && source.includes("'细节 · 节令与养生 ⌄'"), 'client.js folds 节令与养生 behind 细节')
 check(source.includes('styles.dockLabel') && source.includes('const dockText'), 'client.js names the term beside the collapsed dot')
+check(source.includes('dockLabelHover') && source.includes("getAttribute('data-jieqi-dock') === 'true'"), 'client.js brightens the quiet line without opening the card')
+check(source.includes("const ISSUES_URL = STAR_URL + '/issues'") && source.includes('问题 / 建议 → GitHub Issues'), 'client.js links the help page to the issue tracker')
+check(source.includes("'data-jieqi-dock': 'true'") && source.includes('setDockHover'), 'client.js makes that line clickable and hoverable')
 check(source.includes('animation: \'dshjieqi-card-copied 1.2s ease-out\'') && source.includes('--jieqi-copy'), 'client.js lights up the copied rows')
 check(source.includes('event.altKey') && source.includes('const shortText'), 'client.js copies a one-line note on Alt+click')
+check(source.includes("'data-jieqi-edge-label': 'true'") && source.includes("shape.side === 'left' ? { left: '100%'"), 'client.js carries the edge term outside the tab')
+check(source.includes('const [deleteArm, setDeleteArm]') && source.includes("'再右键一次，删掉 '"), 'client.js asks once before deleting a cast')
 }
 
 // ----------------------------------------------------------------- 2. astro

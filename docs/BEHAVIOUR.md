@@ -135,7 +135,7 @@ already resolved, so the model can run it directly. There is no separate copy an
   returns to the front page.
 - `Esc` folds the card from any page: on a sub-page it steps back to the front
   page, on the front page it puts the card away and releases the pin with it.
-- Folded to the dot, one faint line stays beside it — 大雪 · 距冬至 14 天 8 时辰 — in a soft chip on the header rail, so the season is readable without opening the card. It is hidden while the card is open, and hidden in edge mode where the dot is a half-disc.
+- Folded to the dot, one faint line stays beside it — 大雪 · 距冬至 14 天 8 时辰 — in a soft chip on the header rail, so the season is readable without opening the card. It is hidden while the card is open, and hidden in edge mode where the dot is a half-disc. Pointing at it brightens the chip (opacity 1, secondary label, raised background) without opening anything; clicking it opens and pins the card. Hovering the dot itself still opens the card after the usual dwell.
 - The first time it ever loads, the dot stays at full strength and the card
   carries one quiet line — `拖我走 · 点卡片复制 · ? 看全部手势` — then never again.
 - A second click on the dot inside 450ms is read as a double-click, not as a
@@ -216,6 +216,36 @@ already resolved, so the model can run it directly. There is no separate copy an
   countdowns and the month hexagram. Nothing is uploaded and no library is
   loaded; if the canvas itself fails, the toast says `存图失败` and the card keeps
   working.
+
+## Comfort details
+
+- The help page ends with a single accent link, `问题 / 建议 → GitHub Issues`, pointing at the repo issue tracker; it stops click propagation like every other card control.
+- The release body gets a short `### 这一版` list on top: the first five bullets of the CHANGELOG section, unless the section carries an explicit `> 亮点：a | b | c` line.
+
+- `问一问` no longer asks a generic question: it composes `今天是大雪（2026-12-10，
+  第 4 天）。` plus one instruction, so the composer receives a sentence that
+  already carries the day.
+- The night before a term the front page adds one quiet line, `明日冬至 · 12/22
+  10:48 交节`. 正月初一, 元宵, 中秋, 冬至 and 立春 each replace that slot with their
+  own sentence (`正月初一 · 新年`). On the term day the 2px top bar plays one
+  1.5s breathe, skipped when `prefers-reduced-motion` is set.
+- During 三伏 / 数九 the countdown line leads with the day number (`六九第 4 天 ·
+  距小寒 11 天`). The 卦 entry moved out of that row into the footer beside the
+  progress bar, which leaves the whole width for text.
+- An edge tab keeps its chevron inside the 18px strip and carries the term
+  stacked outside it (12px, accent colour, light-theme variant included); an
+  8px character squeezed into the strip was unreadable.
+- A date chip on the 卦 page is deleted in two steps: the first right click
+  only arms it ("再右键一次…", cleared after 3.2s), the second one deletes. The
+  row is
+  filtered out of `dshjieqi-card.cast.history` and the toast names the day.
+  `存图` keeps the left click for the 540×720 sheet and uses a right click for a
+  1:1 square.
+- Under a light system theme the collapsed label swaps to a pale background
+  with dark text. The card caps at `min(82vh, 660px)` and scrolls inside on
+  short screens.
+- 显示项 in the help page gains `安静时看得清`: off keeps the collapsed label at
+  0.55 opacity on ordinary days instead of 0.3, so it reads without hovering.
 
 ## Notes
 

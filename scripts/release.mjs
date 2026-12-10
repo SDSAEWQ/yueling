@@ -51,6 +51,7 @@ for (let i = 0; i < args.length; i += 1) {
   else positional.push(a);
 }
 const DRY = flags.has('--dry-run');
+const PRINT_BODY = process.argv.includes('--print-body')
 const SKIP = new Set(['--skip-push', '--skip-npm', '--skip-market', '--skip-tag', '--skip-release', '--skip-sync', '--skip-tests'].filter((f) => flags.has(f)));
 const want = positional[0];
 
@@ -228,6 +229,34 @@ function changelogSection(version) {
   return (end === -1 ? rest : rest.slice(0, end)).trim();
 }
 
+/**
+ * Release 正文开头那一小段「这一版」。
+ * 优先读 CHANGELOG 小节里的 `> 亮点：a | b | c`；没有就从前几条里各截一句。
+ */
+function highlights(notes) {
+  const explicit = /^>\s*亮点[：:]\s*(.+)$/m.exec(notes);
+  if (explicit) {
+    return explicit[1].split('|').map((s) => s.trim()).filter(Boolean).slice(0, 5);
+  }
+  return notes
+    .split('\n')
+    .filter((line) => /^[-*]\s+/.test(line))
+    .slice(0, 3)
+    .map((line) => line.replace(/^[-*]\s+/, '').replace(/[「」]/g, '').split(/[，。；：:、——]/)[0].trim())
+    .map((text) => (text.length > 46 ? text.slice(0, 46) + '…' : text))
+    .filter(Boolean);
+}
+
+function releaseBody(notes, version, name) {
+  const points = highlights(notes);
+  const main = notes.replace(/^>\s*亮点[：:].*\n?/m, '').trim();
+  const head = points.length
+    ? '### 这一版\n' + points.map((p) => '- ' + p).join('\n') + '\n\n---\n\n'
+    : '';
+  return head + main + '\n\n---\n\nnpm: https://www.npmjs.com/package/' + name + '/v/' + version
+    + '\n安装：dsh plugin add ' + name + '\n';
+}
+
 async function purgeCdn(files) {
   for (const f of files) {
     const url = 'https://purge.jsdelivr.net/gh/' + OWNER + '/' + REPO + '@' + BRANCH + '/' + f;
@@ -245,7 +274,7 @@ async function main() {
   if (!want) throw new Error('用法: node scripts/release.mjs <patch|minor|major|x.y.z> [--dry-run]');
   if (!fs.existsSync(path.join(ROOT, 'package.json'))) throw new Error('不在仓库根：' + ROOT);
   TOKEN = token();
-  if (!TOKEN && !DRY) throw new Error('找不到 GitHub token：设置 GITHUB_TOKEN，或放到 ' + TOKEN_FILE);
+  if (!TOKEN && !DRY && !PRINT_BODY) throw new Error('找不到 GitHub token：设置 GITHUB_TOKEN，或放到 ' + TOKEN_FILE);
 
   const pkg = readPkg();
   const version = nextVersion(pkg.version, want);
@@ -254,6 +283,10 @@ async function main() {
 
   const notes = changelogSection(version);
   if (!notes) throw new Error('CHANGELOG.md 里没有 ## ' + version + ' 小节；Release 正文要它，先补一条再跑');
+  if (PRINT_BODY) {
+    console.log(releaseBody(notes, version, pkg.name));
+    return;
+  }
 
   if (DRY) {
     say('2/8', '语法检查');
@@ -393,7 +426,7 @@ async function main() {
     if (existing) {
       say('  ', 'Release 已存在 ' + existing.html_url);
     } else {
-      const body = notes + '\n\n---\n\nnpm: https://www.npmjs.com/package/' + name + '/v/' + version + '\n安装：dsh plugin add ' + name + '\n';
+      const body = releaseBody(notes, version, name);
       const rel = await api('POST', '/releases', { tag_name: tag, name: '🌤 月令 ' + version, body, draft: false, prerelease: false });
       say('  ', rel.html_url);
     }
